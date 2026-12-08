@@ -36,15 +36,15 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:va
 
 /* LOGIN */
 #login{position:fixed;inset:0;background:linear-gradient(160deg,#0369a1,#0ea5e9,#38bdf8);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px}
-.l-logo{margin-bottom:8px;display:flex;align-items:center;justify-content:center}.l-logo img{width:96px;height:96px;border-radius:22px;box-shadow:0 4px 20px rgba(0,0,0,.25)}
-.l-sub{font-size:14px;color:rgba(255,255,255,.8);margin-bottom:32px}
-.l-card{background:var(--white);border-radius:20px;padding:24px;width:100%;max-width:340px;box-shadow:0 8px 32px rgba(3,105,161,.3)}
-.l-lbl{display:block;font-size:12px;color:var(--muted2);font-weight:600;margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px}
-.l-inp{width:100%;background:var(--bg);border:2px solid var(--border);border-radius:12px;padding:13px;color:var(--text);font-size:16px;outline:none;font-family:inherit;-webkit-appearance:none;margin-bottom:14px;transition:border-color .15s}
-.l-inp:focus{border-color:var(--accent)}
-.l-btn{width:100%;background:var(--accent);color:var(--white);border:none;border-radius:12px;padding:15px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:4px;transition:background .15s;box-shadow:0 4px 12px rgba(245,158,11,.4)}
-.l-btn:active{background:var(--accent2)}
-.l-err{color:var(--danger);font-size:13px;text-align:center;margin-top:10px;min-height:18px;font-weight:500}
+.l-logo{margin-bottom:8px;display:flex;align-items:center;justify-content:center}.l-logo img{width:110px;height:110px;border-radius:26px;box-shadow:0 4px 24px rgba(0,0,0,.3)}
+.l-sub{font-size:14px;color:rgba(255,255,255,.9);margin-bottom:28px;font-weight:500}
+.l-card{background:transparent;border-radius:20px;padding:0 8px;width:100%;max-width:340px}
+.l-lbl{display:block;font-size:12px;color:rgba(255,255,255,.9);font-weight:600;margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px}
+.l-inp{width:100%;background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.4);border-radius:12px;padding:13px;color:var(--white);font-size:16px;outline:none;font-family:inherit;-webkit-appearance:none;margin-bottom:14px;transition:border-color .15s}
+.l-inp:focus{border-color:rgba(255,255,255,.9);background:rgba(255,255,255,.25)}
+.l-btn{width:100%;background:#fde68a;color:#78350f;border:none;border-radius:12px;padding:15px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:4px;transition:background .15s;box-shadow:0 4px 12px rgba(253,230,138,.4)}
+.l-btn:active{background:#fcd34d}
+.l-err{color:#ffe066;font-size:13px;text-align:center;margin-top:10px;min-height:18px;font-weight:500}
 
 /* APP */
 #app{display:none;flex-direction:column;height:100dvh;max-height:-webkit-fill-available}
@@ -301,7 +301,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:va
     <div class="l-err" id="lerr"></div>
     <div style="text-align:center;margin-top:14px;display:flex;flex-direction:column;gap:8px">
       <button id="btn-register" onclick="document.getElementById('reg-user').value='';document.getElementById('reg-pass').value='';document.getElementById('reg-pass2').value='';document.getElementById('reg-err').textContent='';document.getElementById('modal-register').style.display='flex';" style="background:none;border:1px solid #0369a1;border-radius:10px;color:#0369a1;font-size:14px;cursor:pointer;padding:10px;font-family:inherit;font-weight:600">Crear cuenta nueva</button>
-      <button id="btn-forgot" onclick="document.getElementById('modal-forgot').style.display='flex'" style="background:none;border:none;color:#94a3b8;font-size:12px;cursor:pointer;text-decoration:underline;font-family:inherit">¿Olvidaste la contraseña?</button>
+      <button id="btn-forgot" onclick="document.getElementById('modal-forgot').style.display='flex'" style="background:none;border:none;color:rgba(255,255,255,.85);font-size:12px;cursor:pointer;text-decoration:underline;font-family:inherit">¿Olvidaste la contraseña?</button>
     </div>
   </div>
 </div>
