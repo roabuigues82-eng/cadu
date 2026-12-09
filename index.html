@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<meta name="app-version" content="202612090130">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1386,7 +1387,30 @@ function printResumen(){
   const contenido = $('resumen-content').innerHTML;
   const win = window.open('','_blank');
   if(!win){toast('Activa ventanas emergentes');return;}
-  win.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Caducan hoy</title><style>body{font-family:Arial,sans-serif;margin:20px;color:#0c4a6e}@media print{body{margin:10px}}</style></head><body>'+contenido+'</body></html>');
+  win.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Caducan hoy</title><style>body{font-family:Arial,sans-serif;margin:20px;color:#0c4a6e}@media print{body{margin:10px}}</style></head><body>'+contenido+'
+<script>
+// Auto-actualización: compara la versión publicada con la cargada y recarga sola
+(function(){
+  const cur=(document.querySelector('meta[name="app-version"]')||{}).content;
+  if(!cur) return;
+  let busy=false;
+  async function check(){
+    if(busy||!navigator.onLine) return; busy=true;
+    try{
+      const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});
+      const t=await r.text();
+      const m=t.match(/name="app-version" content="([^"]+)"/);
+      if(m && m[1]!==cur){ location.reload(); return; }
+    }catch(e){}
+    busy=false;
+  }
+  document.addEventListener('visibilitychange',()=>{ if(!document.hidden) check(); });
+  window.addEventListener('focus',check);
+  setTimeout(check,3000);
+  setInterval(check,10*60*1000);
+})();
+</script>
+</body></html>');
   win.document.close();
   setTimeout(()=>win.print(),500);
 }

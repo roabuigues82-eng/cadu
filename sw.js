@@ -65,7 +65,10 @@ async function fireLocalNotif() {
 }
 
 // Al instalar, intentar leer la hora guardada y reprogramar
+self.addEventListener('install', () => self.skipWaiting());
+
 self.addEventListener('activate', e => {
+  e.waitUntil(self.clients.claim());
   e.waitUntil(
     caches.open('cadu-v1').then(async cache => {
       const r = await cache.match('/_notif_hora');
