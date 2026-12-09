@@ -9,6 +9,9 @@
 <link rel="apple-touch-icon" href="/cadu/icon-192.png">
 <meta name="theme-color" content="#0369a1">
 <title>Caducidades</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -32,7 +35,7 @@
   --nav:58px;
 }
 html,body{height:100%;background:var(--bg);overflow:hidden}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--text);padding-top:var(--st)}
+body{font-family:'Nunito',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--text);padding-top:var(--st)}
 
 /* LOGIN */
 #login{position:fixed;inset:0;background:linear-gradient(160deg,#0369a1,#0ea5e9,#38bdf8);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px}
@@ -42,8 +45,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:va
 .l-lbl{display:block;font-size:12px;color:rgba(255,255,255,.9);font-weight:600;margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px}
 .l-inp{width:100%;background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.4);border-radius:12px;padding:13px;color:var(--white);font-size:16px;outline:none;font-family:inherit;-webkit-appearance:none;margin-bottom:14px;transition:border-color .15s}
 .l-inp:focus{border-color:rgba(255,255,255,.9);background:rgba(255,255,255,.25)}
-.l-btn{width:100%;background:#fde68a;color:#78350f;border:none;border-radius:12px;padding:15px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:4px;transition:background .15s;box-shadow:0 4px 12px rgba(253,230,138,.4)}
-.l-btn:active{background:#fcd34d}
+.l-btn{width:100%;background:linear-gradient(to bottom,#fde68a,#fbbf24);color:#78350f;border:1px solid #d97706;border-bottom:4px solid #b45309;border-radius:12px;padding:15px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:4px;box-shadow:0 4px 0 #92400e,inset 0 1px 0 rgba(255,255,255,.6);position:relative;top:0;transition:all .1s}
+.l-btn:active{top:3px;border-bottom:1px solid #b45309;box-shadow:0 1px 0 #92400e,inset 0 1px 2px rgba(0,0,0,.12)}
 .l-err{color:#ffe066;font-size:13px;text-align:center;margin-top:10px;min-height:18px;font-weight:500}
 
 /* APP */
@@ -53,7 +56,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:va
 /* HEADER */
 .hdr{background:#0369a1;padding:11px 16px;display:flex;align-items:center;gap:10px;flex-shrink:0;box-shadow:0 2px 8px rgba(3,105,161,.3)}
 .hdr-logo{font-size:18px;font-weight:800;color:var(--white);font-family:monospace;letter-spacing:-1px}
-.hdr-store{font-size:12px;background:rgba(255,255,255,.2);color:var(--white);border-radius:20px;padding:3px 10px;cursor:pointer;font-weight:500;border:1px solid rgba(255,255,255,.3)}
+.hdr-store{width:38px;height:34px;background:linear-gradient(to bottom,#f0f0f0,#d8d8d8);border-radius:7px;border:1px solid #999;border-bottom:3px solid #888;box-shadow:0 3px 0 #aaa,0 4px 2px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.8);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .1s;position:relative;top:0;flex-shrink:0}
+.hdr-store:active{top:2px;border-bottom:1px solid #888;box-shadow:0 1px 0 #aaa,inset 0 1px 2px rgba(0,0,0,.12)}
 .hdr-r{margin-left:auto;display:flex;align-items:center;gap:6px}
 .sync{width:8px;height:8px;border-radius:50%;background:#4ade80;display:inline-block;transition:background .3s}
 .sync.off{background:rgba(255,255,255,.4)}
@@ -64,12 +68,13 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:va
 .page.on{display:flex}
 
 /* NAV */
-.nav{height:calc(var(--nav) + var(--sb));padding-bottom:var(--sb);background:var(--white);border-top:2px solid var(--border);display:flex;flex-shrink:0;z-index:100;box-shadow:0 -2px 12px rgba(3,105,161,.1)}
-.nb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:none;background:transparent;color:var(--muted2);font-size:9px;font-weight:600;cursor:pointer;font-family:inherit;transition:color .15s;padding:6px 0}
-.nb:active{transform:scale(.9)}
+.nav{height:calc(var(--nav) + var(--sb));padding-bottom:var(--sb);background:var(--white);border-top:2px solid var(--border);display:flex;flex-shrink:0;z-index:100;box-shadow:0 -2px 12px rgba(3,105,161,.1);padding-top:6px;gap:6px;padding-left:8px;padding-right:8px}
+.nb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:none;background:transparent;color:#555;font-size:9px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .12s;padding:4px 2px;letter-spacing:.3px}
+.nb-ico-wrap{width:42px;height:38px;display:flex;align-items:center;justify-content:center;background:linear-gradient(to bottom,#f0f0f0,#d8d8d8);border-radius:7px;border:1px solid #999;border-bottom:3px solid #888;box-shadow:0 3px 0 #aaa,0 4px 2px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.8);transition:all .1s;position:relative}
+.nb:active .nb-ico-wrap{transform:translateY(2px);border-bottom:1px solid #888;box-shadow:0 1px 0 #aaa,inset 0 1px 2px rgba(0,0,0,.12)}
+.nb.on .nb-ico-wrap{background:linear-gradient(to bottom,#dbeafe,#bfdbfe);border-color:#3b82f6;border-bottom:3px solid #2563eb;box-shadow:0 3px 0 #3b82f6,0 4px 2px rgba(59,130,246,.2),inset 0 1px 0 rgba(255,255,255,.7)}
 .nb.on{color:var(--accent)}
-.nb.on .nb-ico{filter:drop-shadow(0 0 4px rgba(245,158,11,.6))}
-.nb-ico{font-size:21px;line-height:1}
+.nb-ico{width:22px;height:22px;display:flex;align-items:center;justify-content:center}
 
 /* SCROLL */
 .scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
@@ -153,8 +158,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:va
 .date-lbl{font-size:12px;color:var(--muted2);flex-shrink:0;font-weight:600}
 .date-inp{flex:1;background:var(--white);border:2px solid var(--border);border-radius:10px;padding:8px 10px;color:var(--text);font-size:13px;outline:none;font-family:inherit;-webkit-appearance:none}
 .date-inp:focus{border-color:var(--accent)}
-.search-btn{background:var(--accent);color:var(--white);border:none;border-radius:10px;padding:11px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:0 2px 8px rgba(245,158,11,.3)}
-.search-btn:active{background:var(--accent2)}
+.search-btn{background:linear-gradient(to bottom,#fcd34d,#f59e0b);color:#78350f;border:1px solid #d97706;border-bottom:3px solid #b45309;border-radius:10px;padding:11px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:0 3px 0 #92400e,inset 0 1px 0 rgba(255,255,255,.5);position:relative;top:0;transition:all .1s}
+.search-btn:active{top:2px;border-bottom:1px solid #b45309;box-shadow:0 1px 0 #92400e,inset 0 1px 2px rgba(0,0,0,.12)}
 
 /* SCANNER */
 .scan-vid{position:relative;background:#000;flex-shrink:0}
@@ -172,8 +177,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:va
 @keyframes sla{0%,100%{top:8%;opacity:.4}50%{top:88%;opacity:1}}
 .shit{position:absolute;bottom:8px;left:0;right:0;text-align:center;color:rgba(255,255,255,.9);font-size:12px;font-weight:600;pointer-events:none;text-shadow:0 1px 4px rgba(0,0,0,.8)}
 .scan-btns{padding:10px 12px;display:flex;gap:8px;flex-shrink:0;background:var(--bg2);border-bottom:1px solid var(--border)}
-.bcam{flex:1;background:var(--accent);color:var(--white);border:none;border-radius:12px;padding:13px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:0 2px 8px rgba(245,158,11,.3)}
-.bcam:active{background:var(--accent2)}
+.bcam{flex:1;background:linear-gradient(to bottom,#fcd34d,#f59e0b);color:#78350f;border:1px solid #d97706;border-bottom:3px solid #b45309;border-radius:10px;padding:13px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:0 3px 0 #92400e,inset 0 1px 0 rgba(255,255,255,.5);position:relative;top:0;transition:all .1s}
+.bcam:active{top:2px;border-bottom:1px solid #b45309;box-shadow:0 1px 0 #92400e,inset 0 1px 2px rgba(0,0,0,.12)}
 .bflip{background:var(--white);border:2px solid var(--border);border-radius:12px;padding:13px 14px;font-size:16px;cursor:pointer;display:none}
 .scan-manual{padding:8px 12px;display:flex;gap:8px;flex-shrink:0;background:var(--bg2)}
 .scan-manual input{flex:1;background:var(--white);border:2px solid var(--border);border-radius:12px;padding:11px 12px;color:var(--text);font-size:14px;outline:none;font-family:inherit;-webkit-appearance:none}
@@ -224,12 +229,12 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:va
 .exp-body{padding:14px 12px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
 .sec-lbl{font-size:11px;font-weight:700;color:var(--muted2);text-transform:uppercase;letter-spacing:.6px;margin-top:4px}
 .fpills{display:flex;gap:6px;flex-wrap:wrap}
-.fp{border:2px solid var(--border);background:var(--white);border-radius:20px;padding:6px 13px;font-size:13px;color:var(--muted2);cursor:pointer;font-family:inherit;font-weight:600;transition:all .12s}
-.fp.on{background:var(--accent);border-color:var(--accent);color:var(--white)}
-.fp:active{transform:scale(.95)}
+.fp{border:1px solid #bbb;border-bottom:3px solid #999;background:linear-gradient(to bottom,#f5f5f5,#e0e0e0);border-radius:8px;padding:6px 13px;font-size:13px;color:#555;cursor:pointer;font-family:inherit;font-weight:700;box-shadow:0 2px 0 rgba(0,0,0,.1),inset 0 1px 0 rgba(255,255,255,.8);position:relative;top:0;transition:all .1s}
+.fp.on{background:linear-gradient(to bottom,#fcd34d,#f59e0b);border-color:#d97706;border-bottom:3px solid #b45309;color:#78350f;box-shadow:0 2px 0 #92400e,inset 0 1px 0 rgba(255,255,255,.4)}
+.fp:active{top:2px;border-bottom:1px solid #999;box-shadow:0 1px 0 rgba(0,0,0,.08),inset 0 1px 2px rgba(0,0,0,.1)}
 .ecard{background:var(--white);border:2px solid var(--border);border-radius:14px;padding:16px;cursor:pointer;transition:all .12s;display:flex;align-items:center;gap:14px;box-shadow:0 2px 6px rgba(3,105,161,.08)}
 .ecard:active{transform:scale(.98);border-color:var(--accent)}
-.ecard-ico{font-size:30px;flex-shrink:0}
+.ecard-ico{font-size:30px;flex-shrink:0;width:44px;height:44px;display:flex;align-items:center;justify-content:center}
 .ecard-t{font-size:14px;font-weight:700;margin-bottom:3px;color:var(--text)}
 .ecard-d{font-size:12px;color:var(--muted2)}
 
@@ -238,7 +243,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:va
 .cfg-sec{font-size:11px;font-weight:700;color:var(--muted2);text-transform:uppercase;letter-spacing:.6px;margin-top:8px}
 .citem{background:var(--white);border:2px solid var(--border);border-radius:14px;padding:14px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:background .1s;box-shadow:0 2px 6px rgba(3,105,161,.06)}
 .citem:active{background:var(--bg2)}
-.citem-ico{font-size:20px;width:40px;height:40px;background:var(--bg2);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.citem-ico{font-size:20px;width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
 .citem-t{font-size:14px;font-weight:600;margin-bottom:2px;color:var(--text)}
 .citem-s{font-size:12px;color:var(--muted2)}
 .citem-arr{color:var(--muted);margin-left:auto;font-size:18px;font-weight:700}
@@ -266,12 +271,15 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:va
 .mf input,.mf select{width:100%;background:var(--bg);border:2px solid var(--border);border-radius:12px;padding:13px;color:var(--text);font-size:15px;outline:none;font-family:inherit;-webkit-appearance:none;transition:border-color .15s}
 .mf input:focus,.mf select:focus{border-color:var(--accent)}
 .mbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.mbtns button{flex:1;min-width:calc(50% - 4px);padding:13px;border-radius:12px;border:none;cursor:pointer;font-size:14px;font-family:inherit;font-weight:700}
-.mbtns button:active{opacity:.85}
-.mb-s{background:var(--accent);color:var(--white)}
-.mb-c{background:var(--bg2);border:2px solid var(--border)!important;color:var(--muted2)}
-.mb-d{background:#fee2e2;color:#991b1b;border:2px solid #fecaca!important}
-.mb-green{background:#dcfce7;color:#166534;border:2px solid #bbf7d0!important}
+.mbtns button{flex:1;min-width:calc(50% - 4px);padding:12px;border-radius:10px;border:1px solid #aaa;cursor:pointer;font-size:14px;font-family:inherit;font-weight:700;border-bottom:3px solid #888;box-shadow:0 3px 0 rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.7);transition:all .1s;position:relative;top:0}
+.mbtns button:active{top:2px;border-bottom:1px solid #888;box-shadow:0 1px 0 rgba(0,0,0,.1),inset 0 1px 2px rgba(0,0,0,.1)}
+.mb-s{background:linear-gradient(to bottom,#fcd34d,#f59e0b);color:#78350f;border-color:#d97706;border-bottom:3px solid #b45309;box-shadow:0 3px 0 #92400e,inset 0 1px 0 rgba(255,255,255,.5)}
+.mb-s:active{box-shadow:0 1px 0 #92400e,inset 0 1px 2px rgba(0,0,0,.15)!important}
+.mb-c{background:linear-gradient(to bottom,#f5f5f5,#e0e0e0);color:#555;border-color:#aaa;border-bottom:3px solid #888}
+.mb-d{background:linear-gradient(to bottom,#fecaca,#fca5a5);color:#991b1b;border-color:#f87171;border-bottom:3px solid #ef4444;box-shadow:0 3px 0 #dc2626,inset 0 1px 0 rgba(255,255,255,.5)}
+.mb-d:active{box-shadow:0 1px 0 #dc2626,inset 0 1px 2px rgba(0,0,0,.1)!important}
+.mb-green{background:linear-gradient(to bottom,#bbf7d0,#86efac);color:#166534;border-color:#4ade80;border-bottom:3px solid #22c55e;box-shadow:0 3px 0 #15803d,inset 0 1px 0 rgba(255,255,255,.5)}
+.mb-green:active{box-shadow:0 1px 0 #15803d,inset 0 1px 2px rgba(0,0,0,.1)!important}
 
 /* TOAST */
 .toast{position:fixed;bottom:calc(var(--nav) + var(--sb) + 12px);left:50%;transform:translateX(-50%) translateY(20px);background:var(--text);border-radius:12px;padding:11px 20px;font-size:14px;font-weight:600;color:var(--white);z-index:1000;box-shadow:0 4px 20px rgba(3,105,161,.3);opacity:0;transition:all .25s;white-space:nowrap;pointer-events:none}
@@ -342,8 +350,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:va
 <div id="app">
   <div class="hdr">
     <button id="btn-home-hdr" style="background:transparent;border:none;cursor:pointer;padding:0;display:flex;align-items:center"><img src="/cadu/icon-192.png" style="width:36px;height:36px;border-radius:9px;box-shadow:0 2px 8px rgba(0,0,0,.2)"></button>
-    <span class="hdr-store" id="hstore" style="margin-left:auto;cursor:pointer">⚙️ Ajustes</span>
-    <span class="sync" id="sync" style="margin-left:8px"></span>
+    <span class="hdr-store" id="hstore" style="margin-left:auto"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect width="20" height="20" rx="5" fill="#bfdbfe"/><path d="M10 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" stroke="#1d4ed8" stroke-width="1.6" fill="none"/><path d="M10 2v1.5M10 16.5V18M2 10h1.5M16.5 10H18M4.1 4.1l1.1 1.1M13.8 13.8l1.1 1.1M4.1 15.9l1.1-1.1M13.8 6.2l1.1-1.1" stroke="#1d4ed8" stroke-width="1.5" stroke-linecap="round"/></svg></span>
   </div>
   <div class="pages">
 
@@ -395,7 +402,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:va
       <div class="scroll" style="background:var(--bg)">
         <div style="padding:12px 12px 0">
           <div class="ecard" id="btn-exp-analisis" style="margin-bottom:4px">
-            <div class="ecard-ico">📊</div>
+            <div class="ecard-ico"><svg width="38" height="38" viewBox="0 0 38 38" fill="none"><rect width="38" height="38" rx="8" fill="#16a34a"/><rect x="6" y="7" width="18" height="24" rx="2" fill="#bbf7d0"/><rect x="6" y="7" width="18" height="24" rx="2" stroke="#15803d" stroke-width="1"/><line x1="10" y1="13" x2="20" y2="13" stroke="#15803d" stroke-width="1.5" stroke-linecap="round"/><line x1="10" y1="17" x2="20" y2="17" stroke="#15803d" stroke-width="1.5" stroke-linecap="round"/><line x1="10" y1="21" x2="17" y2="21" stroke="#15803d" stroke-width="1.5" stroke-linecap="round"/><rect x="20" y="20" width="12" height="12" rx="3" fill="#16a34a"/><path d="M23 23l5 5M28 23l-5 5" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
             <div><div class="ecard-t">Descargar Excel</div><div class="ecard-d">Exportar datos de análisis</div></div>
           </div>
         </div>
@@ -501,7 +508,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:va
       <div class="scroll">
         <div style="padding:12px">
           <div class="ecard" id="btn-red-xlsx" style="margin-bottom:4px">
-            <div class="ecard-ico">📉</div>
+            <div class="ecard-ico"><svg width="38" height="38" viewBox="0 0 38 38" fill="none"><rect width="38" height="38" rx="8" fill="#b45309"/><polyline points="8,10 15,22 22,16 32,28" stroke="#fde68a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/><polyline points="26,28 32,28 32,22" stroke="#fde68a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
             <div><div class="ecard-t">Descargar Excel</div><div class="ecard-d">Historial completo de reducciones</div></div>
           </div>
         </div>
@@ -536,11 +543,11 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:va
           </div>
           <div class="sec-lbl">Descargar productos</div>
           <div class="ecard" id="btn-xlsx">
-            <div class="ecard-ico">📊</div>
+            <div class="ecard-ico"><svg width="38" height="38" viewBox="0 0 38 38" fill="none"><rect width="38" height="38" rx="8" fill="#16a34a"/><rect x="6" y="7" width="18" height="24" rx="2" fill="#bbf7d0"/><rect x="6" y="7" width="18" height="24" rx="2" stroke="#15803d" stroke-width="1"/><line x1="10" y1="13" x2="20" y2="13" stroke="#15803d" stroke-width="1.5" stroke-linecap="round"/><line x1="10" y1="17" x2="20" y2="17" stroke="#15803d" stroke-width="1.5" stroke-linecap="round"/><line x1="10" y1="21" x2="17" y2="21" stroke="#15803d" stroke-width="1.5" stroke-linecap="round"/><rect x="20" y="20" width="12" height="12" rx="3" fill="#16a34a"/><path d="M23 23l5 5M28 23l-5 5" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
             <div><div class="ecard-t">Excel (.xlsx)</div><div class="ecard-d">Lista de productos seleccionados — 1 hoja</div></div>
           </div>
           <div class="ecard" id="btn-pdf">
-            <div class="ecard-ico">📄</div>
+            <div class="ecard-ico"><svg width="38" height="38" viewBox="0 0 38 38" fill="none"><rect width="38" height="38" rx="8" fill="#dc2626"/><rect x="6" y="6" width="18" height="24" rx="2" fill="#fecaca"/><rect x="6" y="6" width="18" height="24" rx="2" stroke="#b91c1c" stroke-width="1"/><line x1="10" y1="12" x2="20" y2="12" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round"/><line x1="10" y1="16" x2="20" y2="16" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round"/><line x1="10" y1="20" x2="17" y2="20" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round"/><rect x="20" y="20" width="12" height="12" rx="3" fill="#dc2626"/><line x1="26" y1="23" x2="26" y2="29" stroke="white" stroke-width="2" stroke-linecap="round"/><line x1="23" y1="26" x2="29" y2="26" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
             <div><div class="ecard-t">PDF para imprimir</div><div class="ecard-d">Lista limpia lista para imprimir</div></div>
           </div>
 
@@ -555,42 +562,42 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:va
         <div class="cfg-body">
           <div class="cfg-sec">Base de datos</div>
           <label class="citem" for="f-imp">
-            <div class="citem-ico">📥</div>
+            <div class="citem-ico"><svg width="38" height="38" viewBox="0 0 38 38" fill="none"><rect width="38" height="38" rx="8" fill="#0369a1"/><rect x="10" y="24" width="18" height="4" rx="2" fill="#7dd3fc" opacity=".5"/><rect x="10" y="24" width="18" height="4" rx="2" stroke="#7dd3fc" stroke-width="1.5"/><line x1="19" y1="8" x2="19" y2="22" stroke="#7dd3fc" stroke-width="2.5" stroke-linecap="round"/><polyline points="13,16 19,22 25,16" stroke="#7dd3fc" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
             <div><div class="citem-t">Importar CSV / Excel</div><div class="citem-s">Añadir productos desde archivo</div></div>
             <span class="citem-arr">›</span>
             <input type="file" id="f-imp" accept=".csv,.xlsx,.xls" style="display:none">
           </label>
           <div class="citem" id="btn-purgar" onclick="btnPurgar()">
-            <div class="citem-ico">🗑</div>
+            <div class="citem-ico"><svg width="38" height="38" viewBox="0 0 38 38" fill="none"><rect width="38" height="38" rx="8" fill="#dc2626"/><rect x="10" y="14" width="18" height="16" rx="3" fill="#fca5a5"/><line x1="8" y1="13" x2="30" y2="13" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><rect x="14" y="8" width="10" height="5" rx="2" fill="#f87171"/><line x1="15" y1="18" x2="15" y2="26" stroke="#dc2626" stroke-width="1.5" stroke-linecap="round"/><line x1="19" y1="18" x2="19" y2="26" stroke="#dc2626" stroke-width="1.5" stroke-linecap="round"/><line x1="23" y1="18" x2="23" y2="26" stroke="#dc2626" stroke-width="1.5" stroke-linecap="round"/></svg></div>
             <div><div class="citem-t">Eliminar caducados</div><div class="citem-s">Borra los que llevan +7 días caducados</div></div>
             <span class="citem-arr">›</span>
           </div>
           <div class="citem danger" id="btn-reset">
-            <div class="citem-ico">↺</div>
+            <div class="citem-ico"><svg width="38" height="38" viewBox="0 0 38 38" fill="none"><rect width="38" height="38" rx="8" fill="#dc2626"/><path d="M12 19a7 7 0 1 1 1.5 4.3" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><polyline points="10,15 12,19 16,17" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
             <div><div class="citem-t">Resetear productos</div><div class="citem-s">Volver al catálogo original</div></div>
             <span class="citem-arr">›</span>
           </div>
 
           <div class="cfg-sec">Seguridad</div>
           <div class="citem" id="btn-change-pass">
-            <div class="citem-ico">🔑</div>
+            <div class="citem-ico"><svg width="38" height="38" viewBox="0 0 38 38" fill="none"><rect width="38" height="38" rx="8" fill="#0369a1"/><circle cx="14" cy="19" r="6" stroke="#7dd3fc" stroke-width="2.5" fill="none"/><line x1="20" y1="22" x2="30" y2="22" stroke="#7dd3fc" stroke-width="2.2" stroke-linecap="round"/><line x1="27" y1="22" x2="27" y2="25" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round"/><line x1="30" y1="22" x2="30" y2="26" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round"/></svg></div>
             <div><div class="citem-t">Cambiar contraseña</div><div class="citem-s">Personaliza tu acceso</div></div>
             <span class="citem-arr">›</span>
           </div>
           <div class="cfg-sec">Sesión</div>
           <div class="citem danger" id="btn-logout">
-            <div class="citem-ico">🚪</div>
+            <div class="citem-ico"><svg width="38" height="38" viewBox="0 0 38 38" fill="none"><rect width="38" height="38" rx="8" fill="#6b7280"/><rect x="10" y="8" width="14" height="22" rx="2" fill="#d1d5db"/><rect x="10" y="8" width="14" height="22" rx="2" stroke="#9ca3af" stroke-width="1.5"/><circle cx="21" cy="19" r="1.5" fill="#6b7280"/><line x1="24" y1="17" x2="30" y2="17" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><polyline points="27,14 30,17 27,20" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
             <div><div class="citem-t">Cerrar sesión</div><div class="citem-s" id="cfg-store">—</div></div>
             <span class="citem-arr">›</span>
           </div>
           <div class="cfg-sec">Notificaciones</div>
           <div class="citem" id="btn-notif-perm">
-            <div class="citem-ico">🔔</div>
+            <div class="citem-ico"><svg width="38" height="38" viewBox="0 0 38 38" fill="none"><rect width="38" height="38" rx="8" fill="#7c3aed"/><path d="M19 8c-4.4 0-8 3.6-8 8v5l-2 3h20l-2-3v-5c0-4.4-3.6-8-8-8z" fill="#c4b5fd"/><path d="M19 8c-4.4 0-8 3.6-8 8v5l-2 3h20l-2-3v-5c0-4.4-3.6-8-8-8z" stroke="#fff" stroke-width="1.2" fill="none"/><circle cx="19" cy="31" r="2.5" fill="#c4b5fd"/><circle cx="25" cy="11" r="4" fill="#f43f5e"/><circle cx="25" cy="11" r="2.5" fill="#fff"/></svg></div>
             <div><div class="citem-t">Activar notificaciones</div><div class="citem-s" id="notif-perm-s">Toca para activar</div></div>
             <span class="citem-arr">›</span>
           </div>
           <div class="citem" id="btn-notif-cfg">
-            <div class="citem-ico">⏰</div>
+            <div class="citem-ico"><svg width="38" height="38" viewBox="0 0 38 38" fill="none"><rect width="38" height="38" rx="8" fill="#0369a1"/><circle cx="19" cy="21" r="10" fill="#bfdbfe"/><circle cx="19" cy="21" r="10" stroke="#1d4ed8" stroke-width="1.5" fill="none"/><line x1="19" y1="21" x2="19" y2="14" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round"/><line x1="19" y1="21" x2="24" y2="24" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round"/><line x1="15" y1="8" x2="12" y2="11" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round"/><line x1="23" y1="8" x2="26" y2="11" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round"/></svg></div>
             <div><div class="citem-t">Programar aviso diario</div><div class="citem-s" id="notif-hora-s">No programado</div></div>
             <span class="citem-arr">›</span>
           </div>
@@ -602,9 +609,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:va
           <div class="cfg-sec">Acerca de</div>
           <div class="cfg-about">
             <b style="color:var(--text)">Caducidades</b> · Control de caducidades y mermas<br>
-            🔒 Datos guardados solo en este dispositivo, sin conexión a internet ni servidores externos.<br><br>
-            📱 <b style="color:var(--text)">iPhone:</b> Safari → Compartir → <i>Añadir a pantalla de inicio</i><br>
-            🤖 <b style="color:var(--text)">Android:</b> Chrome → Menú (⋮) → <i>Añadir a pantalla de inicio</i>
+            <span style="display:inline-flex;align-items:center;gap:5px"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect width="16" height="16" rx="4" fill="#16a34a"/><rect x="5" y="4" width="4" height="6" rx="1.5" fill="none" stroke="#fff" stroke-width="1.4"/><rect x="4" y="8" width="8" height="5" rx="1.5" fill="#fff"/></svg> Datos guardados solo en este dispositivo, sin conexión a internet ni servidores externos.</span><br><br>
+            <span style="display:inline-flex;align-items:center;gap:5px"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect width="16" height="16" rx="4" fill="#6b7280"/><rect x="4" y="3" width="5" height="8" rx="1" fill="#d1d5db"/><rect x="6" y="11" width="4" height="2" rx="1" fill="#9ca3af"/></svg> <b style="color:var(--text)">iPhone:</b> Safari → Compartir → <i>Añadir a pantalla de inicio</i></span><br>
+            <span style="display:inline-flex;align-items:center;gap:5px"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect width="16" height="16" rx="4" fill="#16a34a"/><circle cx="8" cy="8" r="4.5" stroke="#fff" stroke-width="1.5" fill="none"/><circle cx="8" cy="5.5" r="1" fill="#fff"/><line x1="8" y1="7.5" x2="8" y2="11" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg> <b style="color:var(--text)">Android:</b> Chrome → Menú (⋮) → <i>Añadir a pantalla de inicio</i></span>
           </div>
         </div>
       </div>
@@ -614,10 +621,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:va
 
   <!-- NAV -->
   <nav class="nav">
-    <button class="nb" id="nb-scan"><span class="nb-ico">➕</span><span>Añadir</span></button>
-    <button class="nb" id="nb-red"><span class="nb-ico">📉</span><span>Reducciones</span></button>
-    <button class="nb" id="nb-analisis"><span class="nb-ico">📊</span><span>Análisis</span></button>
-    <button class="nb" id="nb-exp"><span class="nb-ico">📤</span><span>Exportar</span></button>
+    <button class="nb" id="nb-scan"><span class="nb-ico-wrap"><span class="nb-ico"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect width="20" height="20" rx="5" fill="#bfdbfe"/><line x1="10" y1="5" x2="10" y2="15" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round"/><line x1="5" y1="10" x2="15" y2="10" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round"/></svg></span></span><span>Añadir</span></button>
+    <button class="nb" id="nb-red"><span class="nb-ico-wrap"><span class="nb-ico"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect width="20" height="20" rx="5" fill="#fde68a"/><polyline points="3,6 7,11 11,8 17,15" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><polyline points="13,15 17,15 17,11" stroke="#b45309" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span></span><span>Reducciones</span></button>
+    <button class="nb" id="nb-analisis"><span class="nb-ico-wrap"><span class="nb-ico"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect width="20" height="20" rx="5" fill="#bbf7d0"/><rect x="3" y="11" width="3" height="6" rx="1" fill="#15803d"/><rect x="8.5" y="8" width="3" height="9" rx="1" fill="#22c55e"/><rect x="14" y="5" width="3" height="12" rx="1" fill="#15803d"/></svg></span></span><span>Análisis</span></button>
+    <button class="nb" id="nb-exp"><span class="nb-ico-wrap"><span class="nb-ico"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect width="20" height="20" rx="5" fill="#e9d5ff"/><rect x="4" y="13" width="12" height="4" rx="1.5" fill="#c4b5fd"/><line x1="10" y1="3" x2="10" y2="12" stroke="#7c3aed" stroke-width="2" stroke-linecap="round"/><polyline points="7,7 10,3 13,7" stroke="#7c3aed" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span></span><span>Exportar</span></button>
   </nav>
 </div>
 
@@ -1142,7 +1149,7 @@ function buildAdminCuentas(){
   list.innerHTML=tiendas.map(t=>`
     <div class="citem" style="justify-content:space-between">
       <div style="display:flex;align-items:center;gap:12px">
-        <div class="citem-ico">🏪</div>
+        <div class="citem-ico"><svg width="38" height="38" viewBox="0 0 38 38" fill="none"><rect width="38" height="38" rx="8" fill="#0369a1"/><rect x="6" y="18" width="26" height="14" rx="2" fill="#bfdbfe"/><path d="M6 18h26l-3-8H9L6 18z" fill="#7dd3fc"/><rect x="14" y="22" width="10" height="10" rx="2" fill="#1d4ed8"/><rect x="23" y="22" width="6" height="6" rx="1" fill="#bfdbfe"/></svg></div>
         <div><div class="citem-t">${t.nombre}</div><div class="citem-s">@${t.usuario}</div></div>
       </div>
       <button onclick="eliminarCuenta('${t.id}')" style="background:#ef4444;border:none;color:white;border-radius:8px;padding:6px 12px;font-size:12px;cursor:pointer;font-family:inherit">Eliminar</button>
@@ -1181,7 +1188,7 @@ async function enterApp(){
   $('login').style.display='none';
   document.getElementById('modal-register').style.display='none';
   $('app').classList.add('show');
-  const hn=document.getElementById('hstore-name'); if(hn) hn.textContent=tienda.nombre; $('hstore').textContent='⚙️ Ajustes';
+  const hn=document.getElementById('hstore-name'); if(hn) hn.textContent=tienda.nombre;
   const cs=document.getElementById('cfg-store'); if(cs) cs.textContent=tienda.nombre;
   await purgarCaducados();
   await Promise.all([loadProductos(), loadReducciones()]);
