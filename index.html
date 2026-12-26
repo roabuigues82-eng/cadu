@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta name="app-version" content="202612090150">
+<meta name="app-version" content="202612262030">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="mobile-web-app-capable" content="yes">
@@ -78,6 +78,8 @@ body{font-family:'Nunito',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif
 .nb.on{color:var(--accent)}
 .nb-ico{width:22px;height:22px;display:flex;align-items:center;justify-content:center}
 
+.q-key{background:linear-gradient(to bottom,#fecaca,#fca5a5);color:#991b1b;border:1px solid #f87171;border-bottom:3px solid #ef4444;border-radius:7px;padding:5px 10px;font-size:12px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 2px 0 #dc2626,inset 0 1px 0 rgba(255,255,255,.5);position:relative;top:0;transition:all .1s}
+.q-key:active{top:2px;border-bottom:1px solid #ef4444;box-shadow:0 0 0 #dc2626,inset 0 1px 2px rgba(0,0,0,.12)}
 /* SCROLL */
 .scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .scroll::-webkit-scrollbar{display:none}
@@ -1407,6 +1409,20 @@ function goLista(sf='all', cat='all'){
 
 function go25(){ goLista('p25','all'); }
 
+async function quitarAviso(id){
+  const p=productos.find(x=>String(x.id)===String(id)); if(!p) return;
+  if(!confirm('¿Ya no queda "'+p.nombre+'"?\nSe borrará y dejará de avisar.')) return;
+  try{
+    const {error}=await sb.from('productos').delete().eq('id',p.id);
+    if(error) throw error;
+    productos=productos.filter(x=>String(x.id)!==String(id));
+    toast('🗑 Quitado');
+    buildHome();
+    if($('pg-15').classList.contains('on')) build15();
+    if($('pg-25').classList.contains('on')) build25();
+  }catch(e){console.error(e);toast('⚠ Error al quitar');}
+}
+
 function go15(){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
   document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
@@ -1426,12 +1442,13 @@ function build15(){
   prods.forEach(p=>{if(!porCat[p.categoria])porCat[p.categoria]=[];porCat[p.categoria].push(p);});
   let rows='';
   Object.entries(porCat).forEach(([cat,ps])=>{
-    rows+='<tr><td colspan="4" style="background:#dc2626;color:#fff;font-weight:700;padding:8px 10px;font-size:13px">'+cat+' ('+ps.length+')</td></tr>';
+    rows+='<tr><td colspan="5" style="background:#dc2626;color:#fff;font-weight:700;padding:8px 10px;font-size:13px">'+cat+' ('+ps.length+')</td></tr>';
     ps.forEach(p=>{
       rows+='<tr><td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;font-size:13px">'+p.nombre+'</td>'+
             '<td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;font-size:11px;text-align:center;font-family:monospace;color:#64748b">'+(p.codigo||'—')+'</td>'+
             '<td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;font-size:13px;text-align:center;font-family:monospace">'+fmt(p.fecha)+'</td>'+
-            '<td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;font-size:13px;text-align:right;color:#dc2626;font-weight:600">'+(p.precio!=null?p.precio.toFixed(2)+'€':'—')+'</td></tr>';
+            '<td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;font-size:13px;text-align:right;color:#dc2626;font-weight:600">'+(p.precio!=null?p.precio.toFixed(2)+'€':'—')+'</td>'+
+            '<td class="noprint" style="padding:6px 8px;border-bottom:1px solid #e2e8f0;text-align:right"><button class="q-key" data-action="quitarAviso" data-id="'+p.id+'">Quitar</button></td></tr>';
     });
   });
   el.innerHTML='<div style="font-family:Arial,sans-serif;color:#0c4a6e">'+
@@ -1446,6 +1463,7 @@ function build15(){
         '<th style="padding:8px 10px;text-align:center;font-size:12px;color:#64748b;font-weight:600;border-bottom:2px solid #e2e8f0">Código</th>'+
         '<th style="padding:8px 10px;text-align:center;font-size:12px;color:#64748b;font-weight:600;border-bottom:2px solid #e2e8f0">Caduca</th>'+
         '<th style="padding:8px 10px;text-align:right;font-size:12px;color:#64748b;font-weight:600;border-bottom:2px solid #e2e8f0">Precio</th>'+
+        '<th class="noprint" style="border-bottom:2px solid #e2e8f0"></th>'+
       '</tr></thead>'+
       '<tbody>'+rows+'</tbody>'+
     '</table>'+
@@ -1453,7 +1471,7 @@ function build15(){
 }
 
 function print15(){
-  const contenido=$('content-15').innerHTML;
+  const _t=document.createElement('div');_t.innerHTML=$('content-15').innerHTML;_t.querySelectorAll('.noprint').forEach(x=>x.remove());const contenido=_t.innerHTML;
   const win=window.open('','_blank');
   if(!win){toast('Activa ventanas emergentes');return;}
   win.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>15 días</title><style>body{font-family:Arial,sans-serif;margin:20px;color:#0c4a6e}@media print{body{margin:10px}}</style></head><body>'+contenido+'</body></html>');
@@ -1482,12 +1500,13 @@ function build25(){
 
   let rows = '';
   Object.entries(porCat).forEach(([cat,ps])=>{
-    rows += '<tr><td colspan="4" style="background:#d97706;color:#fff;font-weight:700;padding:8px 10px;font-size:13px">'+cat+' ('+ps.length+')</td></tr>';
+    rows += '<tr><td colspan="5" style="background:#d97706;color:#fff;font-weight:700;padding:8px 10px;font-size:13px">'+cat+' ('+ps.length+')</td></tr>';
     ps.forEach(p=>{
       rows += '<tr><td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;font-size:13px">'+p.nombre+'</td>'+
               '<td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;font-size:11px;text-align:center;font-family:monospace;color:#64748b">'+(p.codigo||'—')+'</td>'+
               '<td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;font-size:13px;text-align:center;font-family:monospace">'+fmt(p.fecha)+'</td>'+
-              '<td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;font-size:13px;text-align:right;color:#d97706;font-weight:600">'+(p.precio!=null?p.precio.toFixed(2)+'€':'—')+'</td></tr>';
+              '<td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;font-size:13px;text-align:right;color:#d97706;font-weight:600">'+(p.precio!=null?p.precio.toFixed(2)+'€':'—')+'</td>'+
+              '<td class="noprint" style="padding:6px 8px;border-bottom:1px solid #e2e8f0;text-align:right"><button class="q-key" data-action="quitarAviso" data-id="'+p.id+'">Quitar</button></td></tr>';
     });
   });
 
@@ -1503,6 +1522,7 @@ function build25(){
         '<th style="padding:8px 10px;text-align:center;font-size:12px;color:#64748b;font-weight:600;border-bottom:2px solid #e2e8f0">Código</th>'+
         '<th style="padding:8px 10px;text-align:center;font-size:12px;color:#64748b;font-weight:600;border-bottom:2px solid #e2e8f0">Caduca</th>'+
         '<th style="padding:8px 10px;text-align:right;font-size:12px;color:#64748b;font-weight:600;border-bottom:2px solid #e2e8f0">Precio</th>'+
+        '<th class="noprint" style="border-bottom:2px solid #e2e8f0"></th>'+
       '</tr></thead>'+
       '<tbody>'+rows+'</tbody>'+
     '</table>'+
@@ -1510,7 +1530,7 @@ function build25(){
 }
 
 function print25(){
-  const contenido = $('content-25').innerHTML;
+  const _t=document.createElement('div');_t.innerHTML=$('content-25').innerHTML;_t.querySelectorAll('.noprint').forEach(x=>x.remove());const contenido=_t.innerHTML;
   const win = window.open('','_blank');
   if(!win){toast('Activa ventanas emergentes');return;}
   win.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>25 días</title><style>body{font-family:Arial,sans-serif;margin:20px;color:#0c4a6e}@media print{body{margin:10px}}</style></head><body>'+contenido+'</body></html>');
@@ -2559,6 +2579,7 @@ document.addEventListener('click',function(e){
   else if(a==='goResumen') goResumen();
   else if(a==='go25new') go25new();
   else if(a==='go15') go15();
+  else if(a==='quitarAviso') quitarAviso(id);
   else if(a==='openEditRed') openEditRed(id);
 });
 
